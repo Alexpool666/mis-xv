@@ -1,0 +1,244 @@
+:root {
+    --primary: #4A0404;
+    /* Burgundy */
+    --accent: #C5A059;
+    /* Gold */
+    --bg-light: #F8F9FA;
+    --shadow: #6B0B0B;
+}
+
+html {
+    background: transparent;
+}
+
+body {
+    background-color: transparent;
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* Fondo floral */
+html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("../img/fondo-flores.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    z-index: -1;
+}
+
+/* Deja ver el fondo sin perder legibilidad */
+.bg-fondos {
+    background-color: rgba(248, 249, 250, 0.88) !important;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.font-script {
+    font-family: 'Dancing Script', cursive;
+}
+
+.font-serif {
+    font-family: 'Cinzel', serif;
+}
+
+/* Animación de entrada al hacer scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Entrada más "fotográfica" SOLO para la galería */
+.photo-grid > .reveal {
+    transform: translateY(26px) scale(0.97);
+    filter: blur(8px);
+}
+
+.photo-grid > .reveal.active {
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* Estilo del contador */
+.timer-box {
+    background: rgba(74, 4, 4, 0.05);
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    min-width: 70px;
+}
+
+/* Reproductor de música (en HERO) */
+.music-player {
+    width: min(520px, 100%);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(197, 160, 89, 0.28);
+    box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.10),
+        0 2px 8px rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.music-player__btn {
+    height: 44px;
+    width: 44px;
+    border-radius: 14px;
+    border: 0;
+    cursor: pointer;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 25px rgba(74, 4, 4, 0.25);
+    transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+.music-player__btn:active {
+    transform: scale(0.96);
+}
+
+.music-player__body {
+    min-width: 0;
+    text-align: left;
+}
+
+.music-player__title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(74, 4, 4, 0.85);
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.music-player__controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.music-player__seek {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+.music-player__time {
+    font-size: 11px;
+    color: rgba(0, 0, 0, 0.55);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.music-player__volume {
+    width: 92px;
+    accent-color: var(--accent);
+}
+
+@media (max-width: 420px) {
+    .music-player {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "btn body"
+            "vol vol";
+    }
+    #music-toggle { grid-area: btn; }
+    .music-player__body { grid-area: body; }
+    .music-player__volume { grid-area: vol; width: 100%; }
+    .music-player__controls { grid-template-columns: 1fr; }
+}
+
+/* Fondos con textura */
+.bg-paper {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm56-76c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 56c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-2-17c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm25 0c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm34-12c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm-3-12c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm-14 30c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM10 20c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm80 40c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm-4-14c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM40 40c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23c5a059' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/* Galería estilo "cuadros" */
+.photo-frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    padding: 14px; /* paspartú */
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.82));
+    border: 1px solid rgba(197, 160, 89, 0.25);
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 250ms ease, box-shadow 250ms ease;
+    will-change: transform, box-shadow;
+}
+
+.photo-frame::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 14px;
+    pointer-events: none;
+    box-shadow:
+        inset 0 0 0 1px rgba(74, 4, 4, 0.07),
+        inset 0 0 0 10px rgba(255, 255, 255, 0.75);
+}
+
+.photo-frame__inner {
+    height: 100%;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 10px 18px rgba(0, 0, 0, 0.10);
+}
+
+.photo-frame__img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    filter: contrast(1.03) saturate(1.05);
+    transition: transform 450ms ease, filter 450ms ease;
+}
+
+.photo-frame:hover {
+    box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.16),
+        0 4px 10px rgba(0, 0, 0, 0.10);
+}
+
+.photo-frame:hover .photo-frame__img {
+    transform: scale(1.09);
+    filter: contrast(1.05) saturate(1.10);
+}
+
+/* ligeras inclinaciones para look "colgado" */
+.photo-grid > .reveal:nth-child(3n + 1) .photo-frame { transform: translateZ(0) rotate(-0.8deg); }
+.photo-grid > .reveal:nth-child(3n + 2) .photo-frame { transform: translateZ(0) rotate(0.6deg); }
+.photo-grid > .reveal:nth-child(3n) .photo-frame { transform: translateZ(0) rotate(-0.2deg); }
+.photo-grid > .reveal:hover .photo-frame { transform: translateZ(0) rotate(0deg); }
+
+/* entrada escalonada para la galería */
+.photo-grid > .reveal { transition-delay: 0ms; }
+.photo-grid > .reveal:nth-child(1) { transition-delay: 0ms; }
+.photo-grid > .reveal:nth-child(2) { transition-delay: 80ms; }
+.photo-grid > .reveal:nth-child(3) { transition-delay: 160ms; }
+.photo-grid > .reveal:nth-child(4) { transition-delay: 240ms; }
+.photo-grid > .reveal:nth-child(5) { transition-delay: 320ms; }
+.photo-grid > .reveal:nth-child(6) { transition-delay: 400ms; }

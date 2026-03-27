@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XV Años - Ana Paula</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./src/js/theme.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="./src/css/style.css">
+</head>
+<body class="bg-fondos">
+
+    <!-- Música de fondo (Placeholder) -->
+    <audio id="bg-audio" loop>
+        <source src="./src/media/Lana Del Rey - Salvatore (Music Video) - SweetArtist (128k).wav" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. HERO SECTION -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center p-6 bg-fondos shadow-sm border-b border-accent/20">
+        <div class="reveal">
+            <p class="text-accent tracking-[0.4em] uppercase text-sm mb-4">¡Queremos celebrar contigo!</p>
+            <h1 class="font-script text-7xl text-primary mb-2">Ana Paula</h1>
+            <h2 class="font-serif text-3xl text-accent mb-8 tracking-widest">Mis XV Años</h2>
+            
+            <!-- Contador -->
+            <div id="countdown" class="flex gap-4 justify-center mt-10">
+                <div class="timer-box p-3 rounded-lg shadow-sm">
+                    <span id="days" class="block text-2xl font-bold text-primary">00</span>
+                    <span class="text-[10px] uppercase text-gray-500">Días</span>
+                </div>
+                <div class="timer-box p-3 rounded-lg shadow-sm">
+                    <span id="hours" class="block text-2xl font-bold text-primary">00</span>
+                    <span class="text-[10px] uppercase text-gray-500">Horas</span>
+                </div>
+                <div class="timer-box p-3 rounded-lg shadow-sm">
+                    <span id="minutes" class="block text-2xl font-bold text-primary">00</span>
+                    <span class="text-[10px] uppercase text-gray-500">Min</span>
+                </div>
+                <div class="timer-box p-3 rounded-lg shadow-sm">
+                    <span id="seconds" class="block text-2xl font-bold text-primary">00</span>
+                    <span class="text-[10px] uppercase text-gray-500">Seg</span>
+                </div>
+            </div>
+
+            <!-- Reproductor -->
+            <div id="music-player" class="music-player mt-8 mx-auto reveal" aria-label="Reproductor de música">
+                <button id="music-toggle" class="music-player__btn" type="button" onclick="toggleMusic()" aria-label="Reproducir o pausar">
+                    <i data-lucide="play"></i>
+                </button>
+
+                <div class="music-player__body">
+                    <div class="music-player__title">Música</div>
+                    <div class="music-player__controls">
+                        <input id="music-seek" class="music-player__seek" type="range" min="0" max="100" value="0" aria-label="Progreso">
+                        <div id="music-time" class="music-player__time">0:00 / 0:00</div>
+                    </div>
+                </div>
+
+                <input id="music-volume" class="music-player__volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volumen">
+            </div>
+            
+            <a href="#detalles" class="mt-12 inline-block animate-bounce text-accent">
+                <i data-lucide="chevron-down" size="32"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. HISTORIA / FRASE -->
+    <section id="detalles" class="py-24 px-6 text-center bg-fondos border-b border-accent/20">
+        <div class="max-w-md mx-auto reveal">
+            <i data-lucide="heart" class="text-accent mx-auto mb-6 fill-accent opacity-20"></i>
+            <p class="italic text-lg text-gray-600 leading-relaxed mb-8">
+                "Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que amas los hace inolvidables."
+            </p>
+            <div class="h-px w-24 bg-accent/30 mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="py-24 px-6 bg-fondos">
+        <div class="max-w-4xl mx-auto">
+            <h3 class="font-serif text-3xl text-primary text-center mb-12 reveal">Momentos Especiales</h3>
+            <div class="photo-grid grid grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="reveal">
+                    <div class="photo-frame">
+                        <div class="photo-frame__inner">
+                            <img src="./src/img/1.jpeg" alt="Ana Paula" class="photo-frame__img">
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="photo-frame">
+                        <div class="photo-frame__inner">
+                            <img src="./src/img/2.jpeg" alt="Ana Paula" class="photo-frame__img">
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="photo-frame">
+                        <div class="photo-frame__inner">
+                            <img src="./src/img/3.jpeg" alt="Ana Paula" class="photo-frame__img">
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="photo-frame">
+                        <div class="photo-frame__inner">
+                            <img src="./src/img/4.jpeg" alt="Ana Paula" class="photo-frame__img">
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="photo-frame">
+                        <div class="photo-frame__inner">
+                            <img src="./src/img/5.jpeg" alt="Ana Paula" class="photo-frame__img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. DETALLES DEL EVENTO (Ubicaciones) -->
+    <section class="py-24 px-6 space-y-16 bg-fondos">
+        <!-- Ceremonia -->
+        <!-- <div class="max-w-sm mx-auto bg-fondos p-8 rounded-3xl shadow-xl border border-accent/10 reveal">
+            <div class="text-accent mb-4"><i data-lucide="church" size="40" class="mx-auto"></i></div>
+            <h3 class="font-serif text-2xl text-primary mb-4">Ceremonia Religiosa</h3>
+            <p class="font-bold text-sm">Parroquia de Nuestra Señora de Fátima</p>
+            <p class="text-gray-500 text-sm mt-2">Hora: 18:00 hrs</p>
+            <a href="https://maps.google.com" target="_blank" class="mt-6 inline-flex items-center gap-2 bg-accent text-white px-6 py-2 rounded-full text-sm font-bold shadow-md hover:bg-amber-700 transition">
+                <i data-lucide="map-pin" size="16"></i> Ver Ubicación
+            </a>
+        </div> -->
+
+        <!-- Recepción -->
+        <div class="max-w-sm mx-auto bg-fondos p-8 rounded-3xl shadow-xl border border-accent/10 reveal">
+            <div class="text-accent mb-4"><i data-lucide="party-popper" size="40" class="mx-auto"></i></div>
+            <h3 class="font-serif text-2xl text-primary mb-4">Recepción</h3>
+            <p class="font-bold text-sm">Sierra de Pedernales, Sierra Azul, Aeropuerto, 31384 Chihuahua, Chih.</p>
+            <p class="text-gray-500 text-sm mt-2">Hora: 21:00 hrs</p>
+            <a href="https://www.google.com.mx/maps/place/Zagu%C3%A1n+de+Hortencia/@28.6446271,-106.0051434,17z/data=!3m1!4b1!4m6!3m5!1s0x86ea45324db44a79:0xddde5a6306788aa3!8m2!3d28.6446224!4d-106.0025685!16s%2Fg%2F11ggm82dfk?hl=es&entry=ttu&g_ep=EgoyMDI2MDMyMy4xIKXMDSoASAFQAw%3D%3D" target="_blank" class="mt-6 inline-flex items-center gap-2 bg-primary text-white px-6 py-2 rounded-full text-sm font-bold shadow-md hover:opacity-90 transition">
+                <i data-lucide="map-pin" size="16"></i> Ver Ubicación
+            </a>
+        </div>
+    </section>
+
+    <!-- 4. MESA DE REGALOS & DRESS CODE -->
+    <section class="py-24 bg-primary text-white text-center">
+        <div class="reveal px-6 space-y-12">
+            <div>
+                <i data-lucide="gift" size="32" class="mx-auto mb-4 text-accent"></i>
+                <h3 class="font-serif text-2xl mb-4">Mesa de Regalos</h3>
+                <p class="text-sm opacity-80 max-w-xs mx-auto mb-6">Tu presencia es mi regalo, pero si deseas tener un detalle, me agradaria muchisimo ver un sobre con tu mensaje.</p>
+            </div>
+
+            <div class="pt-8 border-t border-white/10">
+                <i data-lucide="shirt" size="32" class="mx-auto mb-4 text-accent"></i>
+                <h3 class="font-serif text-2xl mb-2">Código de Vestimenta</h3>
+                <p class="font-bold text-accent tracking-widest">FORMAL</p>
+                <span class="text-xs opacity-80">Se reserva el uso de colores guindos y rojos</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. RSVP (Confirmación) -->
+    <section class="py-24 px-6 text-center bg-fondos">
+        <div class="max-w-md mx-auto reveal">
+            <h3 class="font-serif text-3xl text-primary mb-6">Confirmación</h3>
+            <p class="text-gray-600 mb-10">Por favor, confirma tu asistencia antes del 08 de Mayo para poder brindarte el mejor servicio.</p>
+            
+            <!-- Botón RSVP WhatsApp -->
+            <button onclick="sendRSVP()" class="w-full bg-green-600 text-white font-bold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-3 hover:bg-green-700 transition active:scale-95">
+                <i data-lucide="message-circle"></i> Confirmar por WhatsApp
+            </button>
+            
+            <p class="mt-12 text-[10px] uppercase tracking-widest text-gray-400">#AnaPaulaXV • 2026</p>
+        </div>
+    </section>
+    <script src="./src/js/index.js"></script>
+</body>
+</html>
