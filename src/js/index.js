@@ -1,5 +1,26 @@
-// Inicializar Iconos Lucide
-lucide.createIcons();
+function refreshLucideIcons() {
+    if (typeof lucide === 'undefined') return;
+    try {
+        lucide.createIcons();
+    } catch (_) {
+        /* No bloquear el resto del sitio si la CDN de iconos falla */
+    }
+}
+
+// Animaciones reveal primero: no deben depender de countdown, audio ni Lucide
+const revealObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    },
+    { threshold: 0 }
+);
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+refreshLucideIcons();
 
 // 1. Lógica del Countdown
 const targetDate = new Date("May 8, 2026 21:00:00").getTime();
@@ -43,7 +64,7 @@ const formatTime = (seconds) => {
 const setToggleIcon = (state) => {
     if (!musicToggleIcon) return;
     musicToggleIcon.setAttribute('data-lucide', state === 'pause' ? 'pause' : 'play');
-    lucide.createIcons();
+    refreshLucideIcons();
 };
 
 const updateTimeUI = () => {
@@ -65,6 +86,7 @@ const updateSeekUI = () => {
 };
 
 function toggleMusic() {
+    if (!audio) return;
     if (isPlaying) {
         audio.pause();
         setToggleIcon('play');
@@ -82,7 +104,7 @@ function toggleMusic() {
     isPlaying = !isPlaying;
 }
 
-if (musicVolume) {
+if (audio && musicVolume) {
     audio.volume = Number(musicVolume.value);
     musicVolume.addEventListener('input', (e) => {
         const v = Number(e.target.value);
@@ -90,7 +112,7 @@ if (musicVolume) {
     });
 }
 
-if (musicSeek) {
+if (audio && musicSeek) {
     musicSeek.addEventListener('input', () => {
         isSeeking = true;
     });
@@ -106,32 +128,65 @@ if (musicSeek) {
     });
 }
 
-audio.addEventListener('loadedmetadata', () => {
-    updateTimeUI();
-    updateSeekUI();
-});
-audio.addEventListener('timeupdate', () => {
-    updateTimeUI();
-    updateSeekUI();
-});
-audio.addEventListener('ended', () => {
-    isPlaying = false;
-    setToggleIcon('play');
-    updateSeekUI();
-    updateTimeUI();
+if (audio) {
+    audio.addEventListener('loadedmetadata', () => {
+        updateTimeUI();
+        updateSeekUI();
+    });
+    audio.addEventListener('timeupdate', () => {
+        updateTimeUI();
+        updateSeekUI();
+    });
+    audio.addEventListener('ended', () => {
+        isPlaying = false;
+        setToggleIcon('play');
+        updateSeekUI();
+        updateTimeUI();
+    });
+}
+
+// 3b. Lightbox galería (Polaroid)
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+function openLightbox(src, alt) {
+    if (!lightbox || !lightboxImg || !src) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    lightbox.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    refreshLucideIcons();
+}
+
+function closeLightbox() {
+    if (!lightbox || !lightboxImg) return;
+    lightbox.classList.remove('is-open');
+    lightboxImg.src = '';
+    lightboxImg.alt = '';
+    document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.photo-polaroid').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const img = btn.querySelector('img');
+        if (img) openLightbox(img.currentSrc || img.src, img.alt);
+    });
 });
 
-// 3. Animaciones de Scroll (Reveal)
-const observerOptions = { threshold: 0.1 };
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
+if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+        const t = e.target;
+        if (t && t.closest && t.closest('[data-lightbox-close]')) {
+            closeLightbox();
         }
     });
-}, observerOptions);
+}
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox?.classList.contains('is-open')) {
+        closeLightbox();
+    }
+});
 
 // 4. RSVP WhatsApp
 function sendRSVP() {
